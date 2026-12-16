@@ -1,15 +1,17 @@
-# 👀 Olivier Focus
+# 👀 Meme Focus
 
-**Tu lâches ton travail pour scroller sur ton téléphone ? Olivier t'engueule.**
+**Tu lâches ton travail pour scroller sur ton téléphone ? Le mème de ton choix t'engueule.**
 
 Le script lit ta webcam et suit tes yeux en temps réel :
 
 - 🟢 tu regardes ton écran : yeux **verts**, « AU TRAVAIL », tout va bien ;
-- 🔴 tu baisses les yeux vers ton téléphone : yeux **rouges**, et un mème surgit en plein écran avec le son.
+- 🔴 tu baisses les yeux vers ton téléphone : yeux **rouges**, et un de tes mèmes surgit à l'écran avec le son.
 
 Les mèmes passent les uns après les autres, dans l'ordre (ou au hasard).
 
-> ⚠️ **Les vidéos ne sont pas fournies.** Elles appartiennent à leurs ayants droit. Tu mets tes propres extraits dans le dossier `memes/` : Olivier, ta mère, ton boss... c'est toi qui choisis qui t'engueule.
+**C'est toi qui choisis qui t'engueule** : ton mème préféré, une réplique de film, ta mère, ton boss... Tu mets les vidéos que tu veux dans le dossier `memes/`, et c'est elles qui surgissent.
+
+> ⚠️ Aucune vidéo n'est fournie : chacun met ses propres extraits.
 
 ---
 
@@ -27,19 +29,19 @@ Les mèmes passent les uns après les autres, dans l'ordre (ou au hasard).
    ```
 4. **Tes mèmes** : mets tes vidéos dans `memes/`, nommées `1.mp4`, `2.mp4`, `3.mp4`... (formats acceptés : mp4, mov, webm, mkv, avi). Des extraits courts, de 1 à 5 secondes, c'est le mieux.
 
-Sur macOS ou Linux, ça marche aussi : installe FFmpeg avec `brew install ffmpeg` ou `sudo apt install ffmpeg`, puis lance `python3 olivier_focus.py`.
+Sur macOS ou Linux, ça marche aussi : installe FFmpeg avec `brew install ffmpeg` ou `sudo apt install ffmpeg`, puis lance `python3 meme_focus.py`.
 
 ## Lancement
 
 Double-clique sur `LANCER.bat`, ou :
 
 ```
-python olivier_focus.py
+python meme_focus.py
 ```
 
 Au premier lancement, le modèle de détection du visage (MediaPipe, environ 4 Mo) se télécharge tout seul.
 
-**Pendant les 2 premières secondes, regarde ton écran sans bouger** : le script retient ta position « au travail ». Ensuite, baisse les yeux vers ton téléphone et attends qu'Olivier arrive.
+**Pendant les 2 premières secondes, regarde ton écran sans bouger** : le script retient ta position « au travail ». Ensuite, baisse les yeux vers ton téléphone et attends que ton mème arrive.
 
 ## Touches (dans la fenêtre webcam)
 
@@ -60,7 +62,7 @@ Au premier lancement, le modèle de détection du visage (MediaPipe, environ 4 M
 | `--camera 1` | Forcer une webcam précise (sinon, la première qui marche est prise automatiquement) |
 | `--ecran 1` | Écran où s'ouvre la fenêtre webcam (par défaut, le 2e écran s'il existe) |
 
-Exemple : `python olivier_focus.py --hasard --enchaine`
+Exemple : `python meme_focus.py --hasard --enchaine`
 
 Le mème apparaît toujours sur l'écran où se trouve la fenêtre webcam. Déplace-la et il suit.
 
