@@ -41,13 +41,14 @@ python meme_focus.py
 
 Au premier lancement, le modèle de détection du visage (MediaPipe, environ 4 Mo) se télécharge tout seul.
 
-**Pendant les 2 premières secondes, regarde ton écran sans bouger** : le script retient ta position « au travail ». Ensuite, baisse les yeux vers ton téléphone et attends que ton mème arrive.
+**Pendant les 2 premières secondes, regarde ton écran sans bouger** : le script retient ta position « au travail ». Pour éviter que le clavier ne déclenche les mèmes, regarde ensuite ton clavier et appuie sur `K` pour mémoriser cette position. Le téléphone doit être tenu plus bas que le clavier pour être distingué.
 
 ## Touches (dans la fenêtre webcam)
 
 | Touche | Action |
 |---|---|
 | `C` | Recalibrer (regarde ton écran puis appuie) |
+| `K` | Mémoriser la position du clavier comme zone neutre |
 | `+` / `-` | Plus / moins sensible |
 | `M` | Lancer un mème à la main (pour tester) |
 | `D` | Afficher les valeurs de détection |
