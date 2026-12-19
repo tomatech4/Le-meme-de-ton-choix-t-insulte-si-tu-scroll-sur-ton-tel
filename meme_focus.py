@@ -269,7 +269,12 @@ def main():
 
     seuil = 0.35          # score au-dela duquel on considere que tu regardes en bas
     duree_mini = 0.45     # secondes de regard bas avant de declencher (evite les clignements)
+    MARGE_CLAVIER_YEUX = 0.05
+    MARGE_CLAVIER_TETE = 3.0
+    DELTA_MIN_YEUX = 0.05
+    DELTA_MIN_TETE = 2.0
     base_yeux, base_pitch, base_haut = None, None, 0.0
+    base_yeux_clavier, base_pitch_clavier = None, None
     dernier_tete = 0.0
     calib = deque(maxlen=45)
     calib_auto = True
@@ -313,8 +318,15 @@ def main():
                 d_yeux = yeux - base_yeux      # > 0 : les yeux descendent
                 d_tete = pitch - base_pitch    # > 0 : la tete se baisse
                 d_haut = haut - base_haut      # > 0 : les yeux montent
+                if base_yeux_clavier is not None:
+                    d_yeux -= max(0.0, base_yeux_clavier - base_yeux) + MARGE_CLAVIER_YEUX
+                    d_tete -= max(0.0, base_pitch_clavier - base_pitch) + MARGE_CLAVIER_TETE
                 if d_haut > 0.12 or d_tete < -4 or d_yeux < -0.05:
                     # tu regardes en haut / tete relevee : jamais de meme
+                    score = 0.0
+                elif base_yeux_clavier is not None and (
+                    d_yeux < DELTA_MIN_YEUX or d_tete < DELTA_MIN_TETE
+                ):
                     score = 0.0
                 else:
                     # il faut que les yeux descendent vraiment ; la tete baissee renforce
@@ -362,6 +374,8 @@ def main():
             txt = f"score {lisse:.2f} / seuil {seuil:.2f}   dernier: {dernier_meme}"
             if res.face_landmarks and base_yeux is not None:
                 txt += f"   yeux bas {yeux:.2f} (base {base_yeux:.2f})  yeux haut {haut:.2f}  tete {pitch:.1f} (base {base_pitch:.1f})"
+                if base_yeux_clavier is not None:
+                    txt += f"  clavier {base_yeux_clavier:.2f}/{base_pitch_clavier:.1f}"
             cv2.putText(frame, txt, (12, h - 16), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (255, 255, 255), 2, cv2.LINE_AA)
 
         cv2.imshow(FEN, frame)
@@ -372,7 +386,18 @@ def main():
             calib.clear()
             calib_auto = True
             base_yeux = None
+            base_yeux_clavier = None
+            base_pitch_clavier = None
             print("Recalibration...")
+        elif k == ord("k"):
+            if base_yeux is None:
+                print("Attends la fin de la calibration de l'ecran avant de calibrer le clavier.")
+            elif res.face_landmarks:
+                base_yeux_clavier = yeux
+                base_pitch_clavier = pitch
+                print(f"Position clavier calibree : yeux={yeux:.2f} tete={pitch:.1f} deg")
+            else:
+                print("Visage non detecte : impossible de calibrer le clavier.")
         elif k in (ord("+"), ord("=")):
             seuil = max(0.08, seuil - 0.05)
             print(f"Plus sensible : seuil {seuil:.2f}")
